@@ -33,7 +33,7 @@ let orders = [
 function processOrder(order) {
     let orderTotal = 0;
     //find item in inventory by sku
-    //console.log(order)
+    //console.log(order) - test output
     order.items.forEach(item => {
         let itemFound = inventory.find(i => i.sku === item.sku);
         //check if item is in stock
@@ -51,6 +51,8 @@ processOrder(orders[0]);
 processOrder(orders[1]);
 
 //Reporting and Insights
+
+//use .reduce() to calculate total inventory value
 console.log(`Total Inventory Value: $${inventory.reduce((total, item) => total + item.price * item.stock, 0).toFixed(2)}`); //inventory.reduce
 //use .filter() to create a list of low stock items
 console.log(`Low Stock Items: ${inventory.filter(item => item.stock < 3).map(item => item.name).join(", ")}`);
